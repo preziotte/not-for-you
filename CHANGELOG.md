@@ -7,6 +7,8 @@
   ([#6](https://github.com/preziotte/not-for-you/issues/6))
 - Patreon: a "Hide suggested creators" option removes the "Creators for
   you" sidebar
+- The popup's longer labels no longer wrap onto a second line where the
+  scrollbar takes up room (Windows, and macOS with a mouse)
 
 ## 1.4.0 (2026-11-24)
 

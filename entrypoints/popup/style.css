@@ -82,7 +82,8 @@ header {
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 15px 16px;
+  /* No right padding: the rows carry a fixed width instead (below). */
+  padding: 15px 0 15px 16px;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, currentColor 22%, transparent) transparent;
 }
@@ -100,6 +101,16 @@ body.paused #platform-list {
   opacity: 0.35;
   pointer-events: none;
   transition: opacity 0.2s ease;
+}
+
+/* A fixed width, the body's 288px less 16px a side, rather than whatever
+   the list has left. Where scrollbars take up room (Windows, and
+   macOS with a mouse or "always show"), the bar would otherwise come out of
+   the labels' width and wrap the longest ones. This way it sits in the
+   empty 16px to the right and every label gets the width it was sized
+   for. */
+#platform-list li {
+  width: 256px;
 }
 
 #platform-list li + li {
