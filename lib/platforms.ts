@@ -8,7 +8,8 @@ export type PlatformId =
   | 'twitter'
   | 'reddit'
   | 'facebook'
-  | 'linkedin';
+  | 'linkedin'
+  | 'patreon';
 
 export interface PlatformOption {
   /** Settings key; content scripts read this flag by name. */
@@ -298,6 +299,39 @@ export const PLATFORMS: Platform[] = [
         condition: {
           // Home page only; /following is a distinct path, so no loop.
           regexFilter: '^https?://(www\\.)?threads\\.(com|net)/(\\?.*)?$',
+          resourceTypes: ['main_frame'],
+        },
+      },
+    ],
+  },
+  /*
+   * Patreon's feed has two tabs (seen live 2026-12-06): "Home" at /feed,
+   * the default, and "Memberships" at /feed/membership, posts from the
+   * creators you are a member of. /home is included on the word of issue
+   * #6, which reports it as another address for the Home feed.
+   */
+  {
+    id: 'patreon',
+    options: [{ key: 'hideRails', label: 'Hide suggested creators' }],
+    enabledLabel: 'Show Memberships, not the Home feed',
+    label: 'Patreon',
+    matches: ['*://www.patreon.com/*', '*://patreon.com/*'],
+    dnrRules: [
+      {
+        id: 0,
+        priority: 1,
+        action: {
+          type: 'redirect',
+          redirect: {
+            regexSubstitution: `https://www.patreon.com/feed/membership${NOTICE_MARK}`,
+          },
+        },
+        condition: {
+          // /home and /feed only. Bare "/" is left alone: logged out it is
+          // the marketing page, and logged in Patreon itself redirects it
+          // to /feed, which this rule then catches.
+          regexFilter:
+            '^https?://(www\\.)?patreon\\.com/(home|feed)/?(\\?.*)?$',
           resourceTypes: ['main_frame'],
         },
       },

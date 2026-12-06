@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Patreon: opens on Memberships, the posts from creators you joined,
+  instead of the ranked Home feed
+  ([#6](https://github.com/preziotte/not-for-you/issues/6))
+- Patreon: a "Hide suggested creators" option removes the "Creators for
+  you" sidebar
+
 ## 1.4.0 (2026-11-24)
 
 - LinkedIn: opens on the Network feed instead of the new For You tab.

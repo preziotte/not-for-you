@@ -26,6 +26,7 @@ noted), and can be turned off per platform.
 | LinkedIn  | Network instead of For You               | hide promoted and suggested posts, hide the news sidebar                           |
 | Threads   | Following instead of the "For You" feed  |                                                                                    |
 | Facebook  | The Feeds view instead of Home           | hide the Reels tab                                                                 |
+| Patreon   | Memberships instead of the Home feed     | hide suggested creators                                                            |
 
 Nothing else changes. Search, profiles, messages and posting all work exactly as
 before, and the popup can turn the whole thing off for a while (five minutes
@@ -58,7 +59,7 @@ Two mechanisms, and the first is always preferred:
 1. **URL redirect.** Where a platform has a real chronological route, the
    extension sends you there with a `declarativeNetRequest` rule: YouTube to
    `/feed/subscriptions`, Instagram to `?variant=following`, Threads and TikTok
-   to `/following`, Facebook to its `Feeds` view, and Reddit to `old.reddit.com`
+   to `/following`, Facebook to its `Feeds` view, Patreon to `/feed/membership`, and Reddit to `old.reddit.com`
    if you ask for it. Durable, and it degrades gracefully.
 2. **DOM work.** Only where no such route exists (X keeps snapping back to "For
    You" and Reddit's Following tab has no URL; LinkedIn rewrites its home URL to For You in-app) or to hide the leftover

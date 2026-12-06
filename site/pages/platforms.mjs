@@ -19,6 +19,7 @@ export const platforms = [
   { slug: "linkedin", name: "LinkedIn" },
   { slug: "threads", name: "Threads" },
   { slug: "facebook", name: "Facebook" },
+  { slug: "patreon", name: "Patreon" },
 ];
 
 export const pages = [
@@ -472,6 +473,45 @@ export const pages = [
         q: "Will Marketplace, groups and Messenger still work?",
         a: [
           "Yes. Only the feed you land on changes. Marketplace, groups, events, Messenger, notifications and posting are exactly as before, and turning the extension off puts everything back.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "patreon",
+    name: "Patreon",
+    title: "Make Patreon Open the Memberships Feed | Not for You",
+    description:
+      "How to make Patreon always open the Memberships feed instead of the recommended Home feed, and hide suggested creators, with Not for You, a free extension.",
+    h1: "Patreon without the algorithm",
+    lead: "A free browser extension that opens Patreon on the <b>Memberships feed</b>: posts from the creators you joined. <b>No recommended Home feed, no &ldquo;Creators for you&rdquo;</b>.",
+    changes: [
+      "Opens <strong>Memberships</strong> instead of the Home feed, so patreon.com starts with the creators you chose to support.",
+      "Hides the &ldquo;Creators for you&rdquo; sidebar of suggested creators.",
+    ],
+    faqs: [
+      {
+        q: "How do I make Patreon open on my memberships?",
+        a: [
+          "Patreon&rsquo;s feed has two tabs, Home and Memberships, and it opens on Home. With the extension on, patreon.com, the Home link and the feed all open on Memberships instead, every time.",
+        ],
+      },
+      {
+        q: "What is the difference between Home and Memberships on Patreon?",
+        a: [
+          "Home is a feed Patreon arranges for you. Memberships is only the posts from creators you are a member of.",
+        ],
+      },
+      {
+        q: "How do I hide &ldquo;Creators for you&rdquo; on Patreon?",
+        a: [
+          "A checkbox in the popup hides the sidebar of suggested creators. Like every option, it works on its own: you can hide the suggestions and keep the Home feed, or the other way around.",
+        ],
+      },
+      {
+        q: "Does it work in the Patreon app?",
+        a: [
+          "No. It works on patreon.com in desktop browsers: Firefox, Chrome, Edge, Brave, Opera, Arc, anything built on Chromium. Mobile apps are closed platforms and don&rsquo;t allow extensions.",
         ],
       },
     ],

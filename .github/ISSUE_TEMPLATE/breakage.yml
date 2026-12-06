@@ -15,6 +15,7 @@ body:
         - LinkedIn
         - Threads
         - Facebook
+        - Patreon
     validations:
       required: true
   - type: input
