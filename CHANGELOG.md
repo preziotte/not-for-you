@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.5.0 (2026-12-06)
 
 - Patreon: opens on Memberships, the posts from creators you joined,
   instead of the ranked Home feed
